@@ -143,14 +143,9 @@ public sealed partial class CMUCharacterLanguageSystem : EntitySystem
     private void ApplyJobLanguages(Entity<LanguageComponent> ent, JobPrototype job)
     {
         var side = _roundJobProfiles.GetRoundSide(job);
-        // The local Mob keeps its private language alongside the colony language.
-        if (IsColonyJob(job, side) || job.RoundForce == "MOB")
-        {
-            if (side != RoundJobSide.Civilian || !HasComp<CMUTouristComponent>(ent))
-                ApplyColonyLanguages(ent);
-        }
-        else if ((side == RoundJobSide.Govfor && IsInsurgencyColonySpeaker(job)) ||
-                 (side == RoundJobSide.ThirdParty && job.RoundForce is "UPP" or "UPPLine" or "GROM" or "BEAR" or "UPP_TD"))
+        if (IsColonyJob(job, side))
+            ApplyColonyLanguages(ent);
+        else if (side == RoundJobSide.Govfor && IsInsurgencyColonySpeaker(job))
             TeachColonyLanguage(ent);
 
         ApplyExtraLanguages(ent);
