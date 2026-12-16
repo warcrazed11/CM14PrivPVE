@@ -1,7 +1,7 @@
 - type: satiation
   id: RMCHumanHunger
   parent: NormalSatiationHunger
-  baseChangeRate: -0.1
+  baseChangeRate: -0.015
   maximumValue: 480
   thresholds:
     Overfed: 480
@@ -22,7 +22,7 @@
 - type: satiation
   id: RMCHumanThirst
   parent: NormalSatiationThirst
-  baseChangeRate: -0.1
+  baseChangeRate: -0.025
   maximumValue: 378
   thresholds:
     Overhydrated: 378
